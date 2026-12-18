@@ -1,4 +1,4 @@
-import React, {useState, type FormEvent} from 'react'
+import {useState, type SubmitEvent} from 'react'
 import {useTranslation} from 'react-i18next'
 
 export default function Contact({email}: {email:string}) {
@@ -6,7 +6,7 @@ export default function Contact({email}: {email:string}) {
   const [status,setStatus]=useState<'idle'|'sending'|'sent'|'failed'>('idle')
   const busy=status==='sending'
 
-  async function submit(event:FormEvent<HTMLFormElement>) {
+  async function submit(event:SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if(busy) return
     const form=event.currentTarget

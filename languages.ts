@@ -13,3 +13,10 @@ i18n.on('languageChanged',lang=>{
  try {localStorage.setItem('language',lang)} catch {}
 })
 void i18n.use(initReactI18next).init({resources,lng,fallbackLng:'en',interpolation:{escapeValue:false}})
+
+declare module 'i18next' {
+  interface CustomTypeOptions {
+    resources: typeof resources.en
+    strictKeyChecks: true
+  }
+}
