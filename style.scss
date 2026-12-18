@@ -58,3 +58,36 @@ nav{margin:auto}
  .actions{gap:12px}.button{padding:12px 15px;strong{margin-left:6px}}
 }
 @media(max-width:365px){header,.actions{flex-wrap:wrap;height:auto;padding:12px 0}.brand span{display:none}}
+
+ figure{margin:0 auto;width:72%;position:relative;isolation:isolate}
+ figure:before{content:'';position:absolute;inset:-22px -42px 65px 45%;background:radial-gradient(#999 1px,transparent 1px) 0 0/14px 14px;z-index:-1}
+ figure:after{content:'';position:absolute;left:-18px;bottom:25px;height:95px;width:95px;border:solid #ff501e;border-width:0 0 12px 12px}
+ img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 52%;display:block}
+ figcaption{font:12px 'IBM Plex Mono';text-align:right;padding-top:15px;letter-spacing:1px}
+ #inicio{padding:64px 0}
+ .tech,.about{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .skills{display:grid;gap:22px}
+ .tech svg{width:85%;justify-self:center}
+ .about p{margin:0;max-width:620px}
+ .cert article{display:flex;justify-content:space-between;padding:18px 0;gap:16px}
+ details[open] summary:after{color:#ed4912}
+ article p{margin-bottom:25px}
+ @media(max-width:850px){.tech,.about{display:block}.tech svg{margin-top:32px;width:100%}#inicio{padding:38px 0}figure{width:84%}figure:before{right:-22px}figure:after{width:60px;height:60px;border-width:0 0 8px 8px}figcaption{font-size:10px}.cert small{text-align:right}section+section{padding:34px 0}.about p{margin:0}h2{margin-bottom:28px}}
+ 
+#contacto {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  p {font-size:15px;margin-top:18px;max-width:340px}
+  form {display:grid;gap:20px;min-width:0}
+  label {font-weight:700}
+  input,textarea {
+    display:block;width:100%;box-sizing:border-box;margin-top:8px;
+    background:transparent;border:1px solid #87877e;padding:12px;
+    font:500 16px 'Manrope Variable',sans-serif;resize:vertical;
+    &:focus {outline:2px solid $accent}
+  }
+  button {justify-self:start;cursor:pointer;border:none;font:700 16px 'Manrope Variable',sans-serif}
+  button:disabled {opacity:.65}
+  @media(max-width:850px){grid-template-columns:100%;gap:0}
+}

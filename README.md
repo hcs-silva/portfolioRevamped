@@ -1,24 +1,19 @@
-# Hernâni Silva
+# Hernâni Silva · Portfólio estático
 
-## Desenvolvimento
+Usa Node 24 para desenvolvimento e compilação. Executa `npm ci`, depois `npm run dev`. Para produção executa `npm run build`. Só a pasta dist é publicada. Não são necessárias credenciais nem base de dados.
 
-Usar Node.js 24. O projeto também funciona com Node.js 22.12 ou superior.
+Edita profile.ts para projetos e experiência, languages.ts para traduções e public para CVs e fotografia. A fotografia é a versão A tratada com IA. Os PDFs incluem o telefone. Os links de projeto só aparecem quando o campo url está preenchido.
 
-```sh
-npm ci
-npm run dev
-```
+## Netlify Forms
 
-Abrir o site em http://localhost:3000.
+1. Abre o projeto na Netlify. Em Forms, ativa Enable form detection se estiver desativado. É preciso publicar novamente depois de ativar a deteção.
+2. Para manter o endereço existente, usa o mesmo projeto. Em Deploys, arrasta a pasta descompactada que contém index.html e assets do pacote estático. Isto substitui o site publicado. Para testar em separado, cria um projeto de teste e ativa a deteção antes de repetir o deploy.
+3. Como alternativa para publicação contínua, coloca o código fonte na raiz do repositório ligado. O netlify.toml define npm run build e dist. Confirma o ramo ligado antes de fazer push. Num projeto com Git ligado, o próximo deploy automático pode substituir uma publicação manual.
+4. Confirma em Forms que aparece contact. O formulário HTML oculto em index.html permite que o serviço reconheça os campos antes de o React arrancar. Contact.tsx envia os dados codificados por POST para /. Mantém os nomes dos campos iguais nos dois ficheiros. bot-field deve ficar vazio e serve para filtrar spam.
+5. Em Project configuration → Notifications → Emails and webhooks → Form submission notifications, escolhe Add notification → Email notification. Seleciona contact, indica o email de destino e guarda.
+6. No domínio publicado, envia uma mensagem de teste com um email válido. Confirma em Forms → contact e na caixa de correio. Verifica também Spam. Se houver erro 404 ou 405, confirma a deteção e repete o deploy da pasta correta. Se a mensagem aparecer no painel mas faltar o email, revê a notificação.
+7. Revê os limites do teu plano, o aviso de privacidade e a retenção dos dados. Elimina as mensagens de teste.
 
-## Deploy
+O Vite local não recebe mensagens. Para os testes simulados, usa Chromium em /usr/bin/chromium e executa `npm run preview -- --host 127.0.0.1 --port 3054` após compilar. Noutro terminal executa `npm run verify`.
 
-Configurar o alojamento como serviço Node.js. Usar `npm ci --include=dev && npm run build` na fase de build e `npm start` no arranque. O serviço lê `PORT` e usa `3000` por defeito.
-
-Se o build e o arranque ocorrerem em ambientes separados, levar `dist/`, `server.ts`, `profile.ts`, `package.json` e `package-lock.json` para o ambiente de execução. Nesse ambiente, instalar as dependências com `npm ci --omit=dev` antes de executar `npm start`.
-Sem MONGODB_URI o perfil é lido de profile.ts. Para persistência, definir MONGODB_URI com o nome da base de dados antes de iniciar o servidor. A primeira leitura de /api/profile cria os documentos main (PT) e en (EN) conforme o idioma na coleção profiles. Depois editar os respetivos documentos e manter profile.ts atualizado como alternativa local. Todos os campos são públicos. O PDF original em public inclui o telefone.
-## Verificação
-
-Com o servidor de produção ativo, executar `node verify.mjs --no-screenshots` para testar os dois idiomas e os downloads em três larguras. O script usa `http://localhost:3018` e `/usr/bin/chromium` por defeito. Definir `PORTFOLIO_URL` e `CHROMIUM_PATH` para usar outro endereço ou executável do Chromium. Omitir `--no-screenshots` para atualizar as capturas.
-O site usa react-i18next com inglês por defeito. Editar languages.ts para a interface e profile.ts para os textos do perfil. Os dois PDFs estão em public.
-# portfolioRevamped
+[Documentação de configuração](https://docs.netlify.com/manage/forms/setup/) · [Notificações](https://docs.netlify.com/manage/forms/notifications/)

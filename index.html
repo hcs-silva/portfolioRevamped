@@ -1,1 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hernâni Silva · Full-stack Developer</title></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hernâni Silva · Full-stack Developer</title>
+</head>
+<body style="margin:0">
+  <!-- Netlify scans static HTML before React runs. Match Contact.tsx field names. -->
+  <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field">
+    <input name="name">
+    <input name="email" type="email">
+    <textarea name="message"></textarea>
+  </form>
+  <div id="root"></div>
+  <script type="module" src="/main.tsx"></script>
+</body>
+</html>
